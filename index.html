@@ -1209,6 +1209,11 @@ body{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,-apple-syst
 .app[data-mode="dark"] .auth{background:var(--bg)}
 .auth-art{display:none; position:relative; overflow:hidden; color:#fff; flex:0 0 44%; margin:16px; margin-inline-end:0; border-radius:var(--r-xl); padding:36px; flex-direction:column; justify-content:space-between}
 .auth-art > *:not(.mesh){position:relative; z-index:1}
+/* desktop brand panel copy (Krishanth: keep it) */
+.art-copy{display:flex; flex-direction:column; gap:12px; max-width:480px}
+.art-copy h2{margin:0; font-size:2.5rem; font-weight:600; line-height:3rem; text-wrap:balance; letter-spacing:-.01em; --cur-fs:18px}
+.art-copy p{margin:0; color:rgba(255,255,255,.86); font-size:0.875rem; max-width:44ch; line-height:1.375rem}
+.art-foot{font-size:0.75rem; color:rgba(255,255,255,.72); line-height:1.125rem; margin-top:12px}   /* 12 gap + 12 = 24 from the description */
 
 /* logo:official FIBE emblem + name (src/logo.js) */
 .logo{display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:inherit; flex:none}
@@ -1418,6 +1423,7 @@ body{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,-apple-syst
 }
 @container app (min-width: 1180px){
   .auth-art{flex-basis:46%; padding:44px}
+  .art-copy h2{font-size:3rem; font-weight:600; line-height:3.5rem; letter-spacing:-.01em; --cur-fs:20px}
   .vids{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
@@ -3611,7 +3617,7 @@ a.pfu-w:hover{border-color:var(--brand-line)}   /* static tiles (no screen in th
 .cc-top,.cc-w small,.cc-meta{opacity:1}
 .row .a.pos .amt .cur,.lrow-a .pos .amt .cur{color:inherit}
 .promo p{color:var(--on-brand-soft)}
-.lg-hero p{color:#fff}
+.art-copy p,.lg-hero p,.art-foot{color:#fff}
 
 /* placeholder text is real text:≥4.5:1 in both themes (Chrome's default grey is not) */
 .app input::placeholder,.app textarea::placeholder{color:var(--text-3); opacity:1}
@@ -3727,7 +3733,7 @@ h1 .bn{display:block}   /* "Welcome to" on the first line, the bank's name on th
 #app.sp-morph .auth.lg2 .lg-tile{animation:sp-tile-in .5s cubic-bezier(.22,1,.36,1) .08s both}   /* the tile container appears during the switch */
 #app.sp-morph:not(.sp-landed) .auth.lg2 .lg-tile img{opacity:0}   /* the splash emblem is on its way: the tile's own emblem shows when it lands */
 @keyframes sp-tile-in{from{opacity:0; transform:scale(.86)}}
-#app.sp-morph .auth.lg2 :is(.lg-top,.lg-eye,.auth-head,.landing > :not(.lg-intro),.auth-top,.auth-art > .logo){animation:sp-rise .5s cubic-bezier(.22,1,.36,1) both}
+#app.sp-morph .auth.lg2 :is(.lg-top,.lg-eye,.auth-head,.landing > :not(.lg-intro),.auth-top,.art-copy,.auth-art > .logo){animation:sp-rise .5s cubic-bezier(.22,1,.36,1) both}
 #app.sp-morph .auth.lg2 .auth-art > .logo{animation-delay:.15s}
 #app.sp-morph .auth.lg2 :is(.lg-top,.auth-top){animation-delay:.25s}
 #app.sp-morph .auth.lg2 .lg-eye{animation-delay:.3s}
@@ -3736,6 +3742,7 @@ h1 .bn{display:block}   /* "Welcome to" on the first line, the bank's name on th
 #app.sp-morph .auth.lg2 .landing > :nth-child(3){animation-delay:.48s}
 #app.sp-morph .auth.lg2 .landing > :nth-child(4){animation-delay:.54s}
 #app.sp-morph .auth.lg2 .landing > :nth-child(n+5){animation-delay:.6s}
+#app.sp-morph .auth.lg2 .art-copy{animation-delay:.3s}
 @keyframes sp-rise{from{opacity:0; transform:translateY(14px)}}
 
 /* reduced motion: no ripples, flight or rise — a short fade only */
@@ -4726,7 +4733,7 @@ window.FIBE_T = {
 const A = {
  en:{
   common:{back:'Back', close:'Close', cont:'Continue', submit:'Submit', ok:'OK', required:'Required', prev:'Previous', next:'Next', of:'{i} of {n}', loading:'Please wait…'},
-  brand:{name:'Faisal Islamic Bank', nameSub:'of Egypt'},
+  brand:{title:'Banking that follows your values', sub:'Accounts, certificates, cards and transfers in one secure place, fully compliant with Islamic Sharia.', foot:'© Faisal Islamic Bank of Egypt · Licensed by the Central Bank of Egypt', name:'Faisal Islamic Bank', nameSub:'of Egypt'},
   top:{lang:'Language', theme:'Switch theme', more:'More services'},
   menu:{atm:'ATM finder', offers:'Offers', branch:'Branch finder', videos:'Videos', faq:'FAQs', contact:'Contact us', security:'Security tips', privacy:'Privacy policy', about:'About us'},
   landing:{bank:'Faisal Islamic Bank of Egypt', title:'Welcome to Faisal Islamic Bank of Egypt', sub:'Secure access to your banking and everyday services.', or:'or', loginBtn:'Log in with User ID and password', register:'Register for online banking', openA:'New to Faisal Islamic Bank of Egypt?', openB:'Open your account', atm:'ATM finder', branch:'Branch finder', offers:'Explore offers'},
@@ -4772,7 +4779,7 @@ const A = {
  },
  ar:{
   common:{back:'رجوع', close:'إغلاق', cont:'متابعة', submit:'إرسال', ok:'حسنًا', required:'مطلوب', prev:'السابق', next:'التالي', of:'{i} من {n}', loading:'يرجى الانتظار…'},
-  brand:{name:'بنك فيصل الإسلامي', nameSub:'المصري'},
+  brand:{title:'خدمات مصرفية تتوافق مع قيمك', sub:'الحسابات والشهادات والبطاقات والتحويلات في مكان واحد آمن، ومتوافقة بالكامل مع أحكام الشريعة الإسلامية.', foot:'© بنك فيصل الإسلامي المصري · مرخّص من البنك المركزي المصري', name:'بنك فيصل الإسلامي', nameSub:'المصري'},
   top:{lang:'اللغة', theme:'تغيير المظهر', more:'خدمات أخرى'},
   menu:{atm:'أماكن الصراف الآلي', offers:'العروض', branch:'أماكن الفروع', videos:'فيديوهات', faq:'الأسئلة الشائعة', contact:'اتصل بنا', security:'نصائح الأمان', privacy:'سياسة الخصوصية', about:'من نحن'},
   landing:{bank:'بنك فيصل الإسلامي المصري', title:'مرحبًا بك في بنك فيصل الإسلامي المصري', sub:'وصول آمن إلى خدماتك المصرفية واليومية.', or:'أو', loginBtn:'تسجيل الدخول بمعرّف المستخدم وكلمة المرور', register:'التسجيل في الخدمات المصرفية عبر الإنترنت', openA:'جديد على بنك فيصل الإسلامي المصري؟', openB:'افتح حسابك', atm:'أماكن الصراف الآلي', branch:'أماكن الفروع', offers:'استكشف العروض'},
@@ -11895,7 +11902,7 @@ function authShell(inner,o={}){
   /* language and theme are offered on the first screen only; later onboarding / login steps show just Back */
   const top=`<div class="auth-top ${o.hero?'d900':''}"><div class="tl">${left}</div>${o.hero?ctrls():''}</div>`;
   return `<div class="auth ${o.cls||''}">
-    <aside class="auth-art" aria-hidden="true"><div class="mesh"></div>${LOGO(true,'full')}</aside>
+    <aside class="auth-art" aria-hidden="true"><div class="mesh"></div>${LOGO(true,'full')}<div class="art-copy"><h2>${a.brand.title}</h2><p>${a.brand.sub}</p><span class="art-foot">${a.brand.foot}</span></div></aside>
     <section class="auth-pane" id="pane">${o.hero?o.hero+'<div class="sheet-up">':''}${top}
       <div class="auth-body ${o.wide?'wide':''} ${o.center?'center':''}${o.foot?' has-foot':''}">${inner}</div>${o.foot?`<div class="auth-foot">${o.foot}</div>`:''}
       ${o.hero?'</div>':''}
